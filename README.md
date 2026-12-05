@@ -2,6 +2,8 @@
 
 Nix + Home Manager で管理する dotfiles。WSL（Ubuntu）と macOS（Apple Silicon）で共通。
 
+ログインシェルは切り替えず、OS 標準のシェル（macOS は zsh、WSL は bash）を使う。
+
 ## セットアップ
 
 新しいマシンで次を実行する。
@@ -23,7 +25,8 @@ curl -fsSL https://raw.githubusercontent.com/touka-aoi/dotfiles/main/setup.sh | 
 
 | 種類 | 内容 |
 | --- | --- |
-| zsh | `config/zsh/` |
+| zsh | `config/zsh/`（macOS のみ） |
+| bash | `config/bash/`（WSL のみ） |
 | starship | `config/starship/starship.toml` |
 | git | `user.name`、`user.email` `config/git/ignore` |
 | neovim | `config/nvim/init.lua`|
@@ -32,7 +35,7 @@ curl -fsSL https://raw.githubusercontent.com/touka-aoi/dotfiles/main/setup.sh | 
 | Ghostty | `config/ghostty/config`（macOS のみ） |
 | Keychron Q11 | `config/keychron/q11.json`（Keychron Launcher で読み込む） |
 
-### zsh のキー割り当て
+### zsh のキー割り当て（macOS のみ）
 
 | キー | 動作 |
 | --- | --- |

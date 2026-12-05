@@ -41,17 +41,32 @@ in
     "${homeDir}/.local/share/pnpm/bin"
   ];
 
-  # ---- zsh（中身は config/zsh/） ----
+  # ---- シェル ----
+  # ログインシェルは切り替えず、OS 標準のシェル（Mac は zsh、WSL は bash）をそのまま使う
+  home.shellAliases = {
+    k = "kubectl";
+  };
+
+  # ---- bash（WSL 用。中身は config/bash/） ----
+  programs.bash = {
+    enable = !isDarwin;
+    bashrcExtra = ''
+      source ${./config/bash/wsl-path.bash}
+    '';
+    initExtra = ''
+      source ${./config/bash/wsl-cd.bash}
+    '';
+  };
+
+  # ---- zsh（Mac 用。中身は config/zsh/） ----
   programs.zsh = {
-    enable = true;
+    enable = isDarwin;
+    # OS 標準の /bin/zsh を使うので、Nix からは zsh 本体を入れない
+    package = null;
     enableCompletion = true;
     # compinit は plugins.zsh で遅延実行する
     completionInit = "";
-    envExtra = ''
-      source ${./config/zsh/wsl-path.zsh}
-    '';
     initContent = ''
-      source ${./config/zsh/wsl-cd.zsh}
       source ${
         pkgs.replaceVars ./config/zsh/plugins.zsh {
           zshDefer = pkgs.zsh-defer;
@@ -61,7 +76,6 @@ in
         }
       }
       source ${./config/zsh/functions.zsh}
-      source ${./config/zsh/aliases.zsh}
     '';
   };
 
