@@ -23,7 +23,7 @@ in
     ghq
     gh
     neovim
-    nodejs
+    (callPackage ./pkgs/nodejs-bin.nix { })
     pnpm
     claude-code
     codex
