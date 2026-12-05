@@ -28,7 +28,7 @@ curl -fsSL https://raw.githubusercontent.com/touka-aoi/dotfiles/main/setup.sh | 
 | zsh | `config/zsh/`（macOS のみ） |
 | bash | `config/bash/`（WSL のみ） |
 | starship | `config/starship/starship.toml` |
-| git | `user.name`、`user.email` `config/git/ignore` |
+| git | `config/git/config` `config/git/ignore` |
 | neovim | `config/nvim/init.lua`|
 | editorconfig | `~/.editorconfig` |
 | Claude Code | `~/.claude/CLAUDE.md` |

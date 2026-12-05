@@ -23,12 +23,12 @@ in
     ghq
     gh
     neovim
-    # バージョンを変えるときは nodejs_22 / nodejs_26 などに書き換える
     nodejs
     pnpm
     claude-code
     ansible
     kubectl
+    git
   ];
 
   home.sessionVariables = {
@@ -82,19 +82,10 @@ in
   # ---- starship（プロンプト） ----
   programs.starship.enable = true;
 
-  # ---- git ----
-  programs.git = {
-    enable = true;
-    settings.user = {
-      name = "touka-aoi";
-      # GitHub の noreply アドレス（コミットに本来のメールアドレスを残さないため）
-      email = "58030947+touka-aoi@users.noreply.github.com";
-    };
-  };
-
   # ---- 設定ファイル ----
   xdg.configFile = {
     "nvim/init.lua".source = ./config/nvim/init.lua;
+    "git/config".source = ./config/git/config;
     "git/ignore".source = ./config/git/ignore;
     "starship.toml".source = ./config/starship/starship.toml;
   }
