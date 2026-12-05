@@ -26,6 +26,11 @@ in
     nodejs
     pnpm
     claude-code
+    codex
+    go
+    python3
+    uv
+    prek
     ansible
     kubectl
     git
