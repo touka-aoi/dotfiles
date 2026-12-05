@@ -1,0 +1,6 @@
+[user]
+	name = touka-aoi
+	# GitHub の noreply アドレス（コミットに本来のメールアドレスを残さないため）
+	email = 58030947+touka-aoi@users.noreply.github.com
+[core]
+	autocrlf = input

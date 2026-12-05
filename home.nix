@@ -23,12 +23,12 @@ in
     ghq
     gh
     neovim
-    # バージョンを変えるときは nodejs_22 / nodejs_26 などに書き換える
     nodejs
     pnpm
     claude-code
     ansible
     kubectl
+    git
   ];
 
   home.sessionVariables = {
@@ -41,17 +41,32 @@ in
     "${homeDir}/.local/share/pnpm/bin"
   ];
 
-  # ---- zsh（中身は config/zsh/） ----
+  # ---- シェル ----
+  # ログインシェルは切り替えず、OS 標準のシェル（Mac は zsh、WSL は bash）をそのまま使う
+  home.shellAliases = {
+    k = "kubectl";
+  };
+
+  # ---- bash（WSL 用。中身は config/bash/） ----
+  programs.bash = {
+    enable = !isDarwin;
+    bashrcExtra = ''
+      source ${./config/bash/wsl-path.bash}
+    '';
+    initExtra = ''
+      source ${./config/bash/wsl-cd.bash}
+    '';
+  };
+
+  # ---- zsh（Mac 用。中身は config/zsh/） ----
   programs.zsh = {
-    enable = true;
+    enable = isDarwin;
+    # OS 標準の /bin/zsh を使うので、Nix からは zsh 本体を入れない
+    package = null;
     enableCompletion = true;
     # compinit は plugins.zsh で遅延実行する
     completionInit = "";
-    envExtra = ''
-      source ${./config/zsh/wsl-path.zsh}
-    '';
     initContent = ''
-      source ${./config/zsh/wsl-cd.zsh}
       source ${
         pkgs.replaceVars ./config/zsh/plugins.zsh {
           zshDefer = pkgs.zsh-defer;
@@ -61,26 +76,16 @@ in
         }
       }
       source ${./config/zsh/functions.zsh}
-      source ${./config/zsh/aliases.zsh}
     '';
   };
 
   # ---- starship（プロンプト） ----
   programs.starship.enable = true;
 
-  # ---- git ----
-  programs.git = {
-    enable = true;
-    settings.user = {
-      name = "touka-aoi";
-      # GitHub の noreply アドレス（コミットに本来のメールアドレスを残さないため）
-      email = "58030947+touka-aoi@users.noreply.github.com";
-    };
-  };
-
   # ---- 設定ファイル ----
   xdg.configFile = {
     "nvim/init.lua".source = ./config/nvim/init.lua;
+    "git/config".source = ./config/git/config;
     "git/ignore".source = ./config/git/ignore;
     "starship.toml".source = ./config/starship/starship.toml;
   }
